@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #show::before{
+            content: '+';
+        }
+    </style>
+</head>
+<body>
+    <p>set interval is used for when we have  specific condition for executing our code repeatedly for a time</p>
+
+    <div id="show"></div>
+
+    <script>
+        let count=0
+
+        
+ const a=()=>{
+            if(count>=100){
+                clearInterval()
+            }else{
+                count=count+1
+                document.querySelector('#show').innerHTML=count
+            }
+        }
+ 
+        setInterval(()=>{
+            if(count>=100){
+                clearInterval()
+            }else{
+                count=count+1
+                document.querySelector('#show').innerHTML=count
+            }
+        }
+,4)
+
+
+
+    </script>
+</body>
+</html>

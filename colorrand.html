@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #show {
+            height: 200px;
+            width: 200px;
+            border: 2px solid black;
+            background-color: black;
+        }
+
+        body {
+            background-color: black;
+        }
+
+        .show {
+            margin: auto;
+            margin-top: 50px;
+            height: 300px;
+            width: 300px;
+            border: 4px solid white;
+            background-image: url(dragen.webp);
+            background-size: cover;
+        }
+        button{
+            margin-top: 20px;
+            margin-left: 45%;
+        }
+    </style>
+</head>
+<!-- <body>
+     <div id="show"></div>
+     <button onclick="color()">refresh</button>
+    <script>
+         function color() {
+              let arr = ["green","red","yellow","pink"]
+        let output = ''
+                let rnum = Math.random()
+                let afloor = Math.floor(arr.length * rnum)
+            document.querySelector("#show").style.backgroundColor=arr[afloor]
+
+            
+        }
+    </script> -->
+
+
+
+<body>
+    <div class="show"></div>
+    <button onclick="change()">Change Image</button>
+    <script>
+        function change() {
+            let arr = ["download.webp","dragen.webp"];
+            let rnum = Math.random();
+            let afloor = Math.floor(arr.length * rnum);
+            document.querySelector(".show").style.backgroundImage = `url('${arr[afloor]}')`;
+        }
+    </script>
+</body>
+</body>
+
+</html>

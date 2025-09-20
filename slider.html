@@ -1,0 +1,130 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .slider div img{
+            width: 400px;
+            height: 300px;
+        }
+        .slider div{
+            width: 400px;
+            height: 300px;
+        }
+        .slider{
+            display: flex;
+        }
+        .mainslider{
+             width: 400px;
+             overflow-x: hidden;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <section class="mainslider">
+        <article class="slider">
+        <div>
+            <img src="download.webp" alt="">
+        </div>
+        <div>
+            <img src="dragen.webp" alt="">
+        </div>
+        <div>
+            <img src="OIP (1).webp" alt="">
+        </div>
+        <div>
+            <img src="OIP (2).webp" alt="">
+        </div>
+        <div>
+            <img src="OIP.webp" alt="">
+        </div>
+        </article>
+    </section>
+    </center>
+
+    <script>
+
+        // let arr=["download.webp","dragen.webp","OIP (1).webp","OIP (2).webp","OIP.webp"]
+  
+
+        let count=0
+          const hii=()=>{
+                  let slider=document.querySelector('.slider')
+            if(count==0){
+                  slider.style.marginLeft="-400px"
+                  slider.style.transition="margin-left 1s"
+                  count=count+1
+            }else if(count==1){
+                  slider.style.marginLeft="-800px"
+                  slider.style.transition="margin-left 1s"
+                  count=count+1
+            }else if(count==2){
+                  slider.style.marginLeft="-1200px"
+                  slider.style.transition="margin-left 1s"
+                  count=count+1
+            }else if(count==3){
+                  slider.style.marginLeft="-1600px"
+                  slider.style.transition="margin-left 1s"
+                  count=count+1
+            }
+        }
+        setInterval(hii,3000)
+    </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>slider</title>
+    <style>
+        .slider {
+            width: 400px;
+            height: 300px;
+            overflow: hidden;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        .slider-inner {
+            display: flex;
+            width: 1200px; /* 3 images * 400px */
+            transition: margin-left 1s;
+        }
+
+        .slider-inner div img {
+            width: 400px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slider">
+        <div class="slider-inner" id="sliderInner">
+            <div><img src="dragen.webp" alt=""></div>
+            <div><img src="OIP.webp" alt=""></div>
+            <div><img src="OIP (2).webp" alt=""></div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const sliderInner = document.getElementById('sliderInner');
+
+        setInterval(() => {
+            count++;
+            if (count > 2) {
+                count = 0;
+            }
+            sliderInner.style.marginLeft = `-${count * 400}px`;
+        }, 3000);
+    </script>
+</body>
+</html>

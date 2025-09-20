@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zoom</title>
+    <style>
+        #range{
+            position: fixed;
+            bottom: 0;
+            left: 54%;
+        }
+        .fixed-box{
+            width: 250px;
+            height: 80px;
+            background-color: red;
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+        }
+        .show-text{
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+        <h1 id="res"> shahbaz khan</h1>
+        <div class="fixed-box">
+        <p id="show-text"></p>
+        <input type="range" id="range" min="0" max="100" oninput="zoom()">
+        </div>
+    <script>
+        function zoom(){
+          let x=document.getElementById("range").value
+          let y=document.getElementById("res")
+            y.style.fontSize=x+"px";
+          let z=document.getElementById("show-text")
+            z.innerHTML="size is= "+x+" px"
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <style>
+        form{
+            width: 200px;
+            height: 200px;
+            margin: 80px auto;
+            background-color: aqua;
+            border: 2px solid aqua;
+        }
+        div{
+            margin-top: 20px;
+            margin-left: 15px;
+        }
+        input{
+            padding: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+        form button{
+            padding:8px;
+            font-size: 18px;
+            margin: 20px;
+            width: 50%;
+            margin-left: 50px;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <form action="">
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name">
+        </div>
+        <div>
+             <label for="email">Email</label>
+            <input type="email" id="email">
+        </div>
+        <button type="button" onclick="sub()">submit</button>
+    </form>
+
+    <!-- <script>
+            const sub=()=>{
+                let name=document.querySelector("#name").value
+                let email=document.querySelector("#email").value
+                console.log(name,email)
+                let ob={
+                    'name':name,
+                    'email':email
+                }
+                console.log(ob.name)
+                console.log(ob)
+
+                // object distructing with changing name
+                let{'name':name1,'email':email1}=ob;
+                    console.log(name1,email1)
+                    return false
+            }
+    </script> -->
+
+
+    <script>
+        // <!-- array in js -->
+        let arr=[10,20,30,40,50]
+        console.log(arr[1])
+        for(let i in arr){
+            console.log("index="+i)
+        }
+        for(let i of arr){
+            console.log("value="+i)
+        }
+        console.log(arr.map((val)=>{
+            return val+2
+        }))
+    </script>
+</body>
+</html>

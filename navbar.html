@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navbar</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            overflow-x: hidden;
+        }
+        .navbar{
+            background-color: black;
+        }
+        .navbar .nav ul{
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            padding: 20px;
+        }
+        .navbar .nav ul li a{
+            text-decoration: none;
+            color: aqua;
+            font-size: 20px;
+            transition: all 0.5s;
+        }
+        .navbar .nav ul li a:hover{
+            color: red;
+        }
+         .mega-menu{
+            height: 200px;
+            width: 150px;
+            background-color: green;
+         }
+        .mega-menu ul{
+            display: block;
+            list-style: none;
+            font-size: 20px;
+            text-align: center;
+        }
+         .mega-menu ul li{
+            padding: 8px;
+         }
+        .mega-menu ul li a{
+            text-decoration: none;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <section class="navbar" >
+            <div class="nav">
+                <ul>
+                    <li class="mega"><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                    <li><a href="#">home</a></li>
+                </ul>
+            </div>
+    </section>
+
+
+    <div class="mega-menu">
+        <ul>
+            <li><a href="#">about</a></li>
+            <li><a href="#">about</a></li>
+            <li><a href="#">about</a></li>
+            <li><a href="#">about</a></li>
+            <li><a href="#">about</a></li>
+        </ul>
+    </div>
+
+
+    <script>
+       let a= document.querySelector(".mega")
+
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mega Menu Example</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .navbar {
+      background-color: #333;
+      padding: 15px;
+      display: flex;
+    }
+
+    .navbar > li {
+      list-style: none;
+      position: relative;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .navbar > li:hover {
+      background-color: #444;
+    }
+
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      display: none;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-columns {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .column {
+      flex: 1;
+      margin: 0 10px;
+    }
+
+    .column h4 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .column ul {
+      list-style: none;
+    }
+
+    .column ul li {
+      padding: 5px 0;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .column ul li:hover {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+<ul class="navbar">
+  <li id="products-menu">Products
+    <div class="mega-menu" id="mega-menu">
+      <div class="menu-columns">
+        <div class="column">
+          <h4>Phones</h4>
+          <ul>
+            <li>iPhone</li>
+            <li>Samsung</li>
+            <li>OnePlus</li>
+          </ul>
+        </div>
+        <div class="column">
+          <h4>Laptops</h4>
+          <ul>
+            <li>MacBook</li>
+            <li>HP</li>
+            <li>Dell</li>
+          </ul>
+        </div>
+        <div class="column">
+          <h4>Accessories</h4>
+          <ul>
+            <li>Chargers</li>
+            <li>Headphones</li>
+            <li>Cases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>About</li>
+  <li>Contact</li>
+</ul>
+
+<script>
+  const productsMenu = document.getElementById("products-menu");
+  const megaMenu = document.getElementById("mega-menu");
+
+  productsMenu.addEventListener("mouseenter", () => {
+    megaMenu.style.display = "block";
+  });
+
+  productsMenu.addEventListener("mouseleave", () => {
+    megaMenu.style.display = "none";
+  });
+</script>
+
+</body>
+</html>

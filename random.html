@@ -1,0 +1,80 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number</title>
+    <style>
+        #show{
+
+        }
+    </style>
+</head>
+
+<body onload="captcha()">
+ <div id="show"></div>
+ <button onclick="captcha()">refresh</button>
+
+    <script>
+        // let a=Math.PI
+        // console.log(a)
+        // let num=68.78
+        // let b=Math.round(num)
+        // console.log(b)
+
+        // let c=Math.floor(num)
+        // let d=Math.ceil(num)
+        // let e=Math.pow(num,3)
+        // let rnd=Math.random()    
+        // // random function 0 se 1 k bich ki value hi generate krta h
+        // console.log("rnd= "+rnd)
+
+
+
+
+        // let str='123dfghkjhgfsdzxcnmbvfxyuj4567890'
+        // let rnum=Math.random()
+        // let mnum=str.length * rnum
+        // let afloor=Math.floor(mnum)
+        // let rstr=str.charAt(afloor)
+        // console.log(rstr)
+
+
+      
+        function captcha() {
+              let str = '123dfghkjhgfsdzxcnmbvfxyuj4567890'
+        let output = ''
+            for (let i = 0; i < 4; i++) {
+                let rnum = Math.random()
+                let mnum = str.length * rnum
+
+
+                let afloor = Math.floor(mnum)
+                
+                let rstr = str.charAt(afloor)
+                output = output + rstr;
+            }
+            document.querySelector("#show").innerHTML=output
+            // console.log(output)
+        }
+
+
+
+
+        // let rnum=Math.floor(Math.random())*1000
+        // console.log(rnum)
+
+
+
+
+
+
+       
+    </script>
+</body>
+
+</html> -->
+
+
+

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSON Example</title>
+</head>
+<body>
+
+  <h2>Student List:</h2>
+  <ul id="student-list"></ul>
+
+  <script>
+    // JSON data (as a string)
+    const jsonData = `
+    {
+      "students": [
+        { "name": "Aman", "age": 21 },
+        { "name": "Priya", "age": 22 },
+        { "name": "Rahul", "age": 20 }
+      ]
+    }`;
+
+    // JSON string ko JavaScript object me convert karna
+    const obj = JSON.parse(jsonData);
+
+    // Students ko HTML me show karna
+    const ul = document.getElementById("student-list");
+    obj.students.forEach(student => {
+      const li = document.createElement("li");
+      li.textContent = `${student.name} (Age: ${student.age})`;
+      ul.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>

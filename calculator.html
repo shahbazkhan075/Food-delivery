@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+</head>
+<body>
+    <table cellpadding="20px" align="center" border="2px" cellspacing="10px">
+        <tr>
+            <td id="show" colspan="4"></td>
+        </tr>
+        <tr>
+            <td onclick="operation('1')">1</td>
+            <td onclick="operation('2')">2</td>
+            <td onclick="operation('3')">3</td>
+            <td onclick="operation('4')">4</td>
+        </tr>
+        <tr>
+            <td onclick="operation('5')">5</td>
+            <td onclick="operation('6')">6</td>
+            <td onclick="operation('7')">7</td>
+            <td onclick="operation('8')">8</td>
+        </tr>
+        <tr>
+            <td onclick="operation('9')">9</td>
+            <td onclick="operation('0')">0</td>
+            <td onclick="operation('00')">00</td>
+            <td onclick="operation('+')">+</td>
+        </tr>
+        <tr>
+            <td onclick="operation('-')">-</td>
+            <td onclick="operation('*')">*</td>
+            <td onclick="operation('/')">/</td>
+            <td onclick="operation('%')">%</td>
+        </tr>
+        <tr>
+            <td>POW</td>
+            <td>DEL</td>
+            <td>AC</td>
+            <td>ROOT</td>
+        </tr>
+        <tr>
+            <td>X</td>
+            <td onclick="output()">=</td>
+            <td>Sin</td>
+            <td>Cos</td>
+        </tr>
+         <tr>
+            <td>Tan</td>
+            <td>Cot</td>
+            <td>Cosec</td>
+            <td>Sec</td>
+        </tr>
+    </table>
+
+
+    <script>
+            let str=''
+            function operation(s){
+                str=str+s
+                document.querySelector('#show').innerHTML=str
+            }
+            function output(){
+                document.querySelector('#show').innerHTML=eval(str)
+            }
+    </script>
+</body>
+</html>

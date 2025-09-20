@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!-- <input type="number" id="inp">
+    <button type="submit">submit</button> -->
+    <script>
+        let arr=[31,45,15,5,2,4,41,452]
+        // let arr1=["hi","riya","amit"]
+        // let v=arr.sort(function (a,b){return b-a})    //  in the case numeric array
+       
+        // // let v1=arr.sort((a,b)=>a-b)
+        // console.log(v)
+        // // console.log(v1)
+
+        // let v3=arr1.sort()  //  in the case of string array
+        // console.log(v3)
+
+
+        " slice method array se piece of block ya elements ko nikalta hai "
+        console.log(arr.slice(1,3))
+
+        arr.push(123);
+        console.log(arr)
+        arr.pop();
+        console.log(arr)
+ 
+
+        // unshift method first position me value ko add krta hai
+        arr.unshift(23)
+        console.log(arr)
+
+
+        // shift method first index se value ko delete karta hai
+        arr.shift()
+        console.log(arr)
+
+
+        
+        // splice method ka use ham shift unshift slice k lie use kr skate hai
+        arr.splice(4,0,44444,666666,88888)
+        console.log(arr)
+
+// delete method ka use krne se  vah value to delete kr deta hai but uska index exist krta rhta hai
+        delete arr[6] 
+        console.log(arr)
+
+
+
+        console.log("<-------- sum of array elements ---------->")
+        // let sum=0
+        // for(let i=0;i<arr2.length;i++){
+        //    sum=sum+arr2[i] 
+        // }
+        // console.log(sum)
+
+         // reduce method ka use js me numeric array k elements ko sum karrne k use kiya jata hai
+        // let sum=arr2.reduce((a,b)=>a+b)
+        // console.log(sum)
+
+
+
+        let arr2 = [1, 2, 2, 2, 3, 4, 5];
+        let a = window.prompt("Enter a number");
+        let size = arr2.length;
+        for (let j = 0; j < size; j++) {
+            if (arr2[j] == a) {
+               for (let k = j; k < size - 1; k++) {
+                  arr2[k] = arr2[k + 1];
+                }
+                size--
+                j--
+            }
+        }
+            arr2.length = size;
+            console.log(arr2);
+
+        </script>
+</body>
+</html>

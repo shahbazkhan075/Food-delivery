@@ -1,0 +1,57 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .base{
+            height: 10px;
+            width: 500px;
+            background-color: black;
+            /* border-radius: 20px; */
+            border-bottom-left-radius: 100px;
+            border-bottom-right-radius: 100px;
+            box-shadow: 5px 5px 3px 0px red;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="base"></div>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vertical Glass Divider</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(90deg, #e0f7ff, #ffffff); /* Background example */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .glass-divider {
+      width: 8px;
+      height: 90%;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);  /* Light frosted look */
+      box-shadow: 0 0 15px rgba(0,0,0,0.2), 0 0 40px rgba(0,0,0,0.1);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-divider"></div>
+</body>
+</html>

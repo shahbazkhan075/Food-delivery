@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+    <style>
+        #output{
+            display: grid;
+            grid-template-columns: auto auto auto;
+        }
+    </style>
+</head>
+
+<body>
+      <p>map method</p>
+      <p>filter method</p>
+     <div id="output"></div>
+    <script>
+        let arr=[
+            {
+                id:1,
+                productName:"sony 350A",
+                productPrice:33000,
+                productBrand:"sony",
+                productImage:"light-dawn-landscape-1533483.jpg"
+            },
+            {
+                id:2,
+                productName:"sony 350A",
+                productPrice:33000,
+                productBrand:"sony",
+                productImage:"light-dawn-landscape-1533483.jpg"
+            },
+            {
+                id:3,
+                productName:"sony 350A",
+                productPrice:33000,
+                productBrand:"sony",
+                productImage:"light-dawn-landscape-1533483.jpg"
+            },
+            {
+                id:4,
+                productName:"sony 350A",
+                productPrice:33000,
+                productBrand:"sony",
+                productImage:"light-dawn-landscape-1533483.jpg"
+            },
+            {
+                id:5,
+                productName:"sony 350A",
+                productPrice:33000,
+                productBrand:"sony",
+                productImage:"./light-dawn-landscape-1533483.jpg"
+            },
+        ]
+        let output=document.querySelector("#output")
+        output.innerHTML=arr.map((items)=>`
+        <div>
+           <img  width="200px" src="${items.productImage}" alt="">
+           <div>${items.productName}</div>
+           <div>${items.productPrice}</div>
+           <div>${items.productBrand}</div>
+        </div>
+        `).join(" ")
+    </script>
+</body>
+</html>

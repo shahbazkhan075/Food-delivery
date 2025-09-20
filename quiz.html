@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+.quiz-container {
+  width: 350px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+#question {
+  margin-bottom: 20px;
+}
+
+#options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  padding: 10px;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  background: #0056b3;
+}
+
+#nextBtn, #restartBtn {
+  margin-top: 20px;
+  padding: 10px 15px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Simple Quiz</h1>
+    <div id="quiz-box">
+      <h2 id="question">Question Text</h2>
+      <div id="options"></div>
+      <button id="nextBtn">Next</button>
+    </div>
+    <div id="result" class="hidden">
+      <h2>Your Score: <span id="score"></span></h2>
+      <button id="restartBtn">Restart Quiz</button>
+    </div>
+  </div>
+  <script>
+    const questions = [
+  {
+    question: "Which language runs in a web browser?",
+    options: ["Java", "C", "Python", "JavaScript"],
+    answer: "JavaScript"
+  },
+  {
+    question: "What does CSS stand for?",
+    options: [
+      "Central Style Sheets",
+      "Cascading Style Sheets",
+      "Cascading Simple Sheets",
+      "Cars SUVs Sailboats"
+    ],
+    answer: "Cascading Style Sheets"
+  },
+  {
+    question: "What does HTML stand for?",
+    options: [
+      "Hypertext Markup Language",
+      "Hyper Tool Multi Language",
+      "Hyperlinks and Text Markup Language",
+      "Home Tool Markup Language"
+    ],
+    answer: "Hypertext Markup Language"
+  }
+];
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const nextBtn = document.getElementById('nextBtn');
+const resultEl = document.getElementById('result');
+const scoreEl = document.getElementById('score');
+const restartBtn = document.getElementById('restartBtn');
+
+function loadQuestion() {
+  const currentQuestion = questions[currentQuestionIndex];
+  questionEl.textContent = currentQuestion.question;
+  optionsEl.innerHTML = '';
+
+  currentQuestion.options.forEach(option => {
+    const btn = document.createElement('button');
+    btn.textContent = option;
+    btn.classList.add('option-btn');
+    btn.addEventListener('click', () => selectAnswer(option));
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(selectedOption) {
+  const correctAnswer = questions[currentQuestionIndex].answer;
+  if (selectedOption === correctAnswer) {
+    score++;
+  }
+  nextBtn.disabled = false;
+}
+
+nextBtn.addEventListener('click', () => {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < questions.length) {
+    loadQuestion();
+    nextBtn.disabled = true;
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  document.getElementById('quiz-box').classList.add('hidden');
+  resultEl.classList.remove('hidden');
+  scoreEl.textContent = `${score} / ${questions.length}`;
+}
+
+restartBtn.addEventListener('click', () => {
+  currentQuestionIndex = 0;
+  score = 0;
+  resultEl.classList.add('hidden');
+  document.getElementById('quiz-box').classList.remove('hidden');
+  loadQuestion();
+  nextBtn.disabled = true;
+});
+
+// Initialize
+loadQuestion();
+nextBtn.disabled = true;
+
+  </script>
+</body>
+</html>

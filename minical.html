@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <style>
+        .cal-body{
+            height: 350px;
+            width: 400px;
+            border: 1px solid black;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+         .btn{
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 10px;
+            margin-top: 20px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+        .btn button{
+            background-color: black;
+            color: white;
+            padding: 10px;
+            font-size: 20px;
+        }
+        .btn button:hover{
+            background-color: gray;
+            color: black;
+        }
+        .op{
+           margin-top: 20px;
+            
+        }
+        .op input{
+         padding: 8px;
+         margin: 5px;
+            
+        }
+        .ans{
+            margin-top: 20px;
+        }
+        .ans input{
+            width: 90%;
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="cal-body">
+        <div class="ans">
+             <input type="text" name="" id="answer">
+        </div>
+        <div class="op">
+        <input type="number" placeholder="firstNumber" id="input1">
+        <input type="number" placeholder=" second number" id="input2">
+        </div>
+        <div class="btn">
+        <button onclick="cal('+')" >+</button>
+        <button onclick="cal('-')" >-</button>
+        <button onclick="cal('*')" >*</button>
+        <button onclick="cal('/')" >/</button>
+        <button onclick="cal('%')" >%</button>
+        <button onclick="resetCal()">reset</button>
+
+        </div>
+    </div>
+
+
+    <script>
+             function cal(opr){
+                let num1=document.getElementById("input1").value
+                let num2=document.getElementById("input2").value
+                let res
+                if(opr=='+'){
+                    res=parseInt(num1)+parseInt(num2) 
+                }else if(opr=='-'){
+                    res=parseInt(num1)-parseInt(num2) 
+                }else if(opr=='*'){
+                    res=parseInt(num1)*parseInt(num2) 
+                }else if(opr=='/'){
+                    res=parseInt(num1)/parseInt(num2) 
+                }else if(opr=='%'){
+                    res=parseInt(num1)*parseInt(num2) 
+                }
+                document.getElementById("answer").value = res;
+             }
+
+             function resetCal(){
+                document.getElementById("input1").value=""
+                document.getElementById("input2").value=""
+                document.getElementById("answer").value=""
+             }
+    </script>
+</body>
+</html>
